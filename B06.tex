@@ -1,0 +1,693 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25.4mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\else
+\usepackage{fontspec}
+\fi
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\tr}{^{\mathsf t}}
+\author{Pengcheng Chen}
+\date{30 December 2026}
+
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\de}{\deg_S}
+\title{Sharp Laurent depths for primitive minima\\
+in each degree and at half size}
+\begin{document}
+\maketitle
+\begin{abstract}
+After polynomial substitution we minimize the degree of a binary
+form on primitive polynomial pairs outside the original ring.
+For indexed root prefixes and an upper bound $C_0$ on contact,
+the sharp depths for the value, the winning labels and the minimizing
+pairs are $(C_0-1)_+,C_0,(2C_0-1)_+$ in each degree $d\ge3$.
+If the degree is even and an attainable half exists, they are
+$(C_0-2)_+,(C_0-1)_+,(C_0-1)_+$. The value then follows from
+a maximum-weight perfect matching. We also give sharp depths for
+recognizing this case. The proofs use polynomial bases, Hankel
+systems and explicit irreducible examples.
+\end{abstract}
+
+\section{Input and statement}
+Put $R=\C[S]$, $B=\C[T]$ and embed $R$ by $S=P(T)$ with
+$m=\deg P\ge2$. Write $F_P$ for substitution of $P$ into the coefficients of $F$.
+Let $F\in R[X,Y]$ be homogeneous of degree $d\ge3$,
+monic in $X$, irreducible over $\C(S)$, with distinct Laurent roots
+$\beta_i\in\C((S^{-1}))$ of $F(z,1)$. Use highest Laurent degree,
+$\deg 0=-\infty$, and $\pos{x}=\max(x,0)$. Write
+\[
+ \Delta_{ip}=\de(\beta_i-\beta_p),\quad
+ c_p=\max\bigl(\{0\}\cup\{-\Delta_{ip}:i\ne p\}\bigr),\quad
+ C=\max_p c_p .
+\]
+For every $p$ some $\Delta_{ip}>0$. Otherwise all roots differ
+from their mean, a polynomial, by series of degree at most zero.
+After translation all coefficients would be constant, contrary
+to irreducibility.
+
+For $v=(X,Y)\tr\in B^2$ require $\gcd(X,Y)=1$ and $v\notin R^2$.
+These conditions imply $Y\ne0$. Write $t=\deg_TY$,
+$U_i=\deg_T(X-\beta_i(P)Y)$ and $I(v)=\{i:U_i=\min_j U_j\}$.
+The minimum is $N_F(P)=\min_v\deg_T F_P(v)$.
+A winning label is a pair $(p,t)$ with $p\in I(v)$ for some
+minimizer of that denominator degree. A family consists of
+all minimizers with the same $(t,I(v))$.
+
+Depth $L\in\mathbb Z_{\ge0}$ includes all coefficients down to
+$S^{-L}$, including the full polynomial part. No coefficients of $F$
+are supplied. The label output consists jointly of all winning
+$(p,t)$, their nearest sets and the count of distinct families.
+The pair output is the full set of ordered pairs, given by polynomial
+parametrizations. In the tables a starred entry, when zero, means
+that no root coefficients are needed. An unstarred zero requires
+polynomial parts in the worst case. The word \emph{none} also means
+no root coefficients.
+Write $\Delta_{pp}=-\infty$. An \emph{attainable half}, for $d=2r$,
+means that some admissible $v$ has $U_i=1-t$ at exactly $r$ roots
+and $U_i>1-t$ elsewhere. We will see that this is equivalent to the
+existence of a minimizing family with $r$ nearest roots. We do not
+assume that merely seeing a cluster of size $r$ gives attainability.
+
+\begin{theorem}\label{depth}
+Suppose that $P$ and an integer $C_0\ge C$ are given. The sharp
+uniform depths for indexed prefixes, with or without the full
+difference matrix, are as follows.
+\begin{center}
+\begin{tabular}{lcc}
+Output & Bound $C_0$ alone & Also given $\Delta$\\ \hline
+$N_F(P)$ & $\pos{C_0-1}$ & $\pos{C_0-1}^{*}$\\
+Labels, nearest sets and family count & $C_0$ & $C_0^{*}$\\
+Minimizing ordered pairs & $\pos{2C_0-1}$ & $\pos{2C_0-1}$
+\end{tabular}
+\end{center}
+For each fixed $d\ge3$ and each fixed $P$, all positive depths
+are necessary even with $C=C_0$ and the full matrix $\Delta$ given.
+\end{theorem}
+
+\begin{theorem}\label{half}
+Let $d=2r\ge4$ and promise an attainable half, without identifying it.
+With the same input convention, the sharp depths for each fixed
+$d,P$ are as follows.
+\begin{center}
+\begin{tabular}{lcc}
+Output & Bound $C_0$ alone & Also given $\Delta$\\ \hline
+$N_F(P)$ & $\pos{C_0-2}$ & none\\
+Labels, nearest sets and family count
+ & $\pos{C_0-1}$ & $\pos{2\lfloor C_0/2\rfloor-1}^{*}$\\
+Minimizing ordered pairs
+ & $\pos{C_0-1}$ & $\pos{C_0-1}$
+\end{tabular}
+\end{center}
+All positive depths in this table remain sharp if $C=C_0$.
+Without the promise, the sharp depths for deciding whether an
+attainable half exists are those in the label row. This holds
+whether $C_0$ is an upper bound or the exact value of $C$ is given.
+The shorter value test assumes the promise.
+\end{theorem}
+
+The prefixes contain all nonnegative powers. If a pair is still
+indistinguishable at depth $C_0-1$ with $C_0>0$, its difference
+degree must be $-C_0$. Thus depth $\pos{C_0-1}$ knows all $\Delta_{ip}$.
+Without a supplied bound, $C$ is the first nonnegative depth at
+which all prefixes are distinct. One can read to this depth first.
+If $H=\de F$ is known, a coarse bound is $(d-1)H$. Indeed
+$H=\sum_i\pos{\de\beta_i}$ by multiplication of leading forms, and
+\[
+ C\le\sum_{i<p}\pos{-\Delta_{ip}}
+ \le (d-1)H-\tfrac12\de\disc_z F(z,1).
+\]
+This follows by summing the positive difference degrees and using
+the discriminant product. The last term may be omitted.
+
+\paragraph{Related techniques.}
+For continued fractions in function-field Thue inequalities see
+Fuchs and Jadrijevi\'c~\cite[Section~3]{FJ}. For continued fractions
+that accommodate vanishing Hankel determinants see Han~\cite{Han}.
+Below we prove the column and precision statements directly.
+
+\section{Normal degrees without inverting approximate series}
+Fix $\beta=\beta_p$ and put $\gamma_k=[S^{-k}]\beta$ for $k\ge1$.
+Call $b\ge0$ normal if
+\[
+ M_b=(\gamma_{i+j+1})_{0\le i,j<b},\qquad \det M_b\ne0
+ \quad(\det M_0=1).
+\]
+For a polynomial column $Z=(a,q)\tr$ let $e(Z)=a-\beta q$.
+At a normal degree $b$ solve for a monic $q$ of degree $b$ killing
+the first $b$ negative coefficients of $\beta q$ and set
+$U=([\beta q]_+,q)\tr$, where $[\,]_+$ keeps nonnegative powers.
+The coefficient matrix is $M_b$. Write
+$-r=\de e(U)$, so $r>b$ is finite by irrationality. If $b>0$, choose
+$q'$ of degree below $b$ so the first $b$ negative coefficients of
+$\beta q'$ are $(0,\ldots,0,1)\tr$. Set $V=([\beta q']_+,q')\tr$.
+For $b=0$ take $q'=0$ and $V=(1,0)\tr$.
+
+\begin{lemma}\label{normal}
+The columns $U,V$ are unimodular and $r$ is the next normal degree.
+For $b>0$, the test can be made at depth $2b-1$, the full columns
+at $2b$, and $(U\bmod\C V,V)$ at $2b-1$. At $b=0$ use polynomial parts.
+\end{lemma}
+\begin{proof}
+The determinant $e(U)q'-e(V)q$ is a polynomial of degree zero,
+as $\de e(V)=-b$. For $b<n<r$, $q$ is a nonzero kernel vector
+of $M_n$ after padding with zeros. A nonzero kernel vector $s$
+of $M_r$ would give $Z=([\beta s]_+,s)\tr$ with
+$\de e(Z)<-r$ and $\de s<r$. Then $\de\det(U,Z)<0$, so $Z$
+is a nonzero polynomial multiple of $U$ by unimodularity.
+Its residual cannot have smaller degree than $e(U)$.
+This proves the assertion about $r$ and yields an unbounded
+sequence of normal degrees starting at zero.
+
+For $b>0$ the last entry of $M_b$ uses $\gamma_{2b-1}$ and the right
+side for the monic $q$ uses $\gamma_{2b}$. Omit the last equation
+for $q$. The remaining rows of $M_b$ are independent and their
+kernel is spanned by $q'$. The polynomial parts change by the same
+scalar multiple, proving the final assertion.
+\end{proof}
+
+These are also the continued fraction denominator degrees.
+Start with $([\beta]_+,1)\tr$. For consecutive convergents
+$p_{j-1}/q_{j-1},p_j/q_j$ and the next complete quotient $\alpha$,
+\[
+ \beta=\frac{p_j\alpha+p_{j-1}}{q_j\alpha+q_{j-1}},\qquad
+ \de(p_j-\beta q_j)=-\de q_{j+1}
+\]
+by unimodularity and $\de\alpha>0$. Thus if $U$ represents the
+convergent at $b$, the next denominator degree is $r$. The next
+convergent, with monic denominator, solves the unique system at $r$.
+This identification is optional below.
+
+\section{The two choices at each normal degree}
+Here $r$ again denotes a successor degree. We first give a local
+bound which does not use normal degrees. Expand the pair uniquely as
+\[
+ v=\sum_{j=0}^{m-1}T^jv_j(P),\qquad v_j=(a_j,q_j)\tr\in R^2.
+\]
+Indeed the polynomials $T^jP^n$ for $0\le j<m$, $n\ge0$ have
+distinct degrees and cover all nonnegative degrees. At least two
+coefficient columns are independent over $\C(S)$. Otherwise all are
+polynomial multiples of one primitive column over $R$ by B\'ezout,
+and primitivity over $B$ would make $v$ a constant multiple of an
+old column. Distinct residue classes of the leading degrees give
+\[
+ U_p=\max_j\{j+m\de(a_j-\beta_pq_j)\},\qquad
+ t=\max_j\{j+m\de q_j\}.
+\]
+Taking a determinant using the residuals in the first row shows that
+for every nonzero minor with $i<j$,
+\[
+ U_p+t\ \ge\ i+j+m\de\det(v_i,v_j)\ \ge\ 1.
+\]
+This also excludes zero residuals. At equality only the minor
+$(0,1)$ can be nonzero and it is a unit. In particular all columns
+with $j\ge2$ vanish.
+
+For a branch $p$, choose the consecutive normal degrees $b,r$
+with $mb\le t<mr$. Write $v=A U(P)+D V(P)$.
+Both coefficients in $B$ are nonzero since a single column
+would give an old pair by primitivity. The determinant with $U(P)$
+is a nonzero constant multiple of $D$.
+Its expression $e(U)(P)Y-q(P)(X-\beta(P)Y)$ gives
+\[
+ \deg_T D=mb+U_p,\qquad U_p+t=\deg_TD+(t-mb).
+\]
+Indeed $e(U)(P)Y$ has negative degree. Both summands in the second
+identity are nonnegative integers. The two decompositions of $1$
+give precisely
+\begin{align*}
+ t=mb   &\quad v=u U(P)+(aT+w)V(P),\\
+ t=mb+1 &\quad v=(aT+w)U(P)+u V(P),
+         \qquad u,a\in\C^\times,\quad w\in\C .
+\end{align*}
+In the first case $\deg_T(Dq'(P))<mb$, and in the second it is
+less than $mb+1$. Comparison in $Y=Aq(P)+Dq'(P)$ gives the stated
+degrees of $A$. Conversely the inverse basis has entries in $R$
+after substitution, so the linear coefficient excludes an old pair
+and the constant unit ensures primitivity. The $V$-term strictly
+dominates in the residual, using $1-mr<-mb$ in the second case.
+
+For completeness take $p$ minimizing $U_i$. The degree of the
+difference of the residuals gives
+$U_i=\max(U_p,t+m\Delta_{ip})$, since a drop would violate minimality.
+Set $t_0=mb$ if $t=mb$ and $t_0=mb+1$ otherwise.
+The identity for $\deg_T D$ gives $U_p\ge1-t_0$ (when $t=mb$, use $U_p+t\ge1$). Hence
+\[
+ \deg_T F_P(v)=\sum_i U_i\ \ge\
+ \Phi_p(t_0),\qquad
+ \Phi_p(x)=\sum_i\max(1-x,x+m\Delta_{ip}).
+\]
+Equality requires $U_p=1-t_0$ by the $p$th term and $t=t_0$
+by any positive difference. Conversely each displayed family
+realizes its score since $1-2t$ is congruent to $1$ or $-1$
+modulo $m$. In particular
+\[
+ N_F(P)=\min_{p,\ b\ {\rm normal\ for}\ p,\ \epsilon=0,1}
+              \Phi_p(mb+\epsilon).
+\]
+Indeed every score is attained and every admissible value dominates
+a score. The nearest set is $I_p(t)=\{i:2t+m\Delta_{ip}<1\}$.
+At a winning score, repeating the necessity argument with each
+member of this set shows that the corresponding families coincide.
+Conversely a minimizer with the same $t$ and nearest set belongs to
+the displayed family for $p$. Thus the distinct families are indexed
+by $(t,I_p(t))$.
+
+\section{Which final jump can matter?}
+For a fixed $p$, put $c=c_p$ and
+\[
+ h(x)=-dx+\sum_{i\ne p}\pos{2x+\Delta_{ip}} .
+\]
+Direct evaluation gives
+\begin{align*}
+ \Phi_p(mx)   &=m h(x)+1+\#\{i\ne p:2x+\Delta_{ip}\le0\},\\
+ \Phi_p(mx+1) &=m h(x)+\#\{i\ne p:2x+\Delta_{ip}\ge0\}
+\end{align*}
+for integral $x\ge0$. Both counts include equality. List all normal
+degrees $x$ with $2x\le c$ using depth $\pos{c-1}$. Let $b$ be
+the last one and $r$ its successor. For $x\ge r$ the slope of $h$
+is $d-2>0$, the intercepts are $1,d-1$, and the only remaining
+possible winner is $mr$.
+
+Put $k=\#\{i\ne p:2b+\Delta_{ip}<0\}$ and $A=d-2-k\ge0$ using
+a positive difference. Then
+\begin{align*}
+ h(r)-h(b)&=(d-2)(r-b)-\sum_{i\ne p}\pos{-2b-\Delta_{ip}}\\
+           &\ge (d-2)(r+b-c)+A(c-2b),\\
+ \Phi_p(mr)-\Phi_p(mb+1)&=m\bigl(h(r)-h(b)\bigr)-A .
+\end{align*}
+If $r+b>c$ this difference is strictly positive because
+$m(d-2)>A$. If $r+b=c$ then $c>2b$, so the difference is
+nonnegative. In this boundary case it vanishes precisely when
+$k=d-2$ and all $k$ strictly negative terms $2b+\Delta_{ip}$
+have $\Delta_{ip}=-c$. A tie here still needs a global comparison.
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{depth}]
+To get the value, detect only a successor with $r+b<c$.
+For all labels detect $r+b\le c$. If $2b=c$ both tests are
+unnecessary. Otherwise the monic $q$ at $b$ uses depth $2b\le c-1$.
+The first nonzero negative coefficient of $\beta q$ is at $-r$.
+Its coefficient at $-s$ can be read through depth $s+b$ of $\beta$.
+Test $b<s\le c-1-b$ for the first task or $b<s\le c-b$ for the
+second. If all tests vanish the corresponding successor can
+be ignored. This also covers empty ranges and $b=0$.
+The nearest sets use only the differences and the labels.
+If $\Delta$ is supplied and $C_0\le1$, the value needs only the
+scores at $b=0$ because $r+b<c$ is impossible. If $C_0=0$ the
+same holds for labels since $r+b\le c$ is also impossible.
+
+To reconstruct actual families all normal $x$ with $2x\le c$
+use depth $2x$. A remaining winner at $r$ satisfies $r+b\le c$
+and has the first displayed shape, with $t=mr$.
+Changing $U$ at $r$ by a constant multiple of $V$ merely
+reparametrizes $w$. Lemma~\ref{normal} therefore requires only
+$2r-1\le 2c-1$. For $c=0$ polynomial parts suffice.
+\end{proof}
+
+\section{A matching criterion and a shorter value test}
+Now $d=2r\ge4$. The following identity is related to the pairing
+property of trees (see \cite[Section~4.1]{BC}). We give a direct
+proof for signed weights. For a real symmetric off-diagonal array $D$ put
+\[
+ W(D)=\max_{\mathcal M}\sum_{\{i,j\}\in\mathcal M}D_{ij},
+ \qquad
+ R_p(D)=\text{sum of the $r$ largest off-diagonal entries in row $p$},
+\]
+where the maximum runs over perfect matchings. If
+$D_{ij}\le\max(D_{ip},D_{jp})$ for distinct indices, then
+\begin{equation}\label{match}
+                       W(D)=\min_p R_p(D).
+\end{equation}
+Indeed any matching is bounded by $R_p(D)$, assigning to each
+edge the endpoint farther from $p$, with $D_{pp}=-\infty$.
+Starting with all vertices, split a set of size greater than $r$
+at its largest internal weight $h$ into the classes $D_{ij}<h$.
+Continue inside a class larger than $r$ if one exists. At the last
+split every class has size at most $r$, and the $k<r$ vertices
+outside the last set have weights strictly above $h$ to it, constant
+on that set for each outside vertex. For $p$ in the last set
+the class containing $p$ has size at most $r$, leaving at least
+$r-k$ internal vertices in other classes. Its top $r$ row entries
+thus consist of the $k$ outside weights and $r-k$ copies of $h$.
+Arrange the classes and the outside group consecutively around a
+circle of $2r$ positions. Pair opposite positions. No group has more
+than $r$ positions, so the $k$ outside vertices meet internal ones
+and all other pairs have weight $h$. The sum is $R_p(D)$.
+
+\begin{proposition}\label{criterion}
+Always $N_F(P)\ge r+mW(\Delta)$. Equality holds exactly when there
+is an attainable half. In that case every minimizer has such a half.
+\end{proposition}
+\begin{proof}
+For each edge the smaller residual degree is at least $1-t$.
+The larger is at least $t+m\Delta_{ij}$ by subtraction. Summing
+over a matching proves the bound. At equality in a maximizing
+matching both estimates are sharp on each edge. Its smaller value
+is $1-t$ and its larger value is strictly greater, since at any
+branch with local equality $t=mb$ or $mb+1$ and $2t-1$ is not
+divisible by $m$. This gives the required half.
+
+Conversely let $A$ be an attainable half and $p\in A$. For its
+witness each outside index $j$ has $U_j=t+m\Delta_{ij}$ for every
+$i\in A$ by subtraction. Pair $A$ bijectively with its complement.
+The witness attains the bound of this matching and hence the maximum
+bound. In particular
+\[
+             W(\Delta)=R_p(\Delta)=\sum_{j\notin A}\Delta_{pj}
+\]
+since the outside differences strictly exceed the inside ones.
+Finally any minimizing family with $r$ nearest roots has local equality
+by the general score argument, proving the claimed equivalence.
+\end{proof}
+
+\begin{proof}[Upper bounds in Theorem~\ref{half}]
+For the value assume the promise. With the full matrix the value
+follows immediately. Otherwise let $c=C_0\ge2$ and read through $c-2$.
+Keep every visible
+difference degree and assign $1-c$ to every still indistinguishable
+pair. Write $D$ for this array. Then $D\ge\Delta$. For $p$ in an
+attainable half $A$ the $r$ outside entries in row $p$ are at least
+$1-c$ since they strictly exceed the inside degrees, all at least
+$-c$. They remain unchanged and no other entry can exceed the least
+of them after the replacement. Thus
+\[
+       W(\Delta)=\min_i R_i(\Delta)\le\min_iR_i(D)
+                   \le R_p(D)=W(\Delta).
+\]
+This determines the value without testing a normal degree. For
+$c\le1$ depth zero already gives the matrix.
+
+For the remaining outputs read through $\pos{c-1}$, with $c=C_0$,
+so $\Delta$ is known. At a normal $b$, write $t=mb+\epsilon$,
+$\epsilon\in\{0,1\}$. The nearest set is
+$\{i:2b+\epsilon+\Delta_{ip}\le0\}$. Size $r\ge2$ requires
+$2b+\epsilon\le c$. Enumerating exactly these normal levels and
+testing the size therefore detects existence, and when there is a
+half it finds all winners by Proposition~\ref{criterion}.
+If $\Delta$ is given, the determinants cost at most
+$\pos{2\lfloor c/2\rfloor-1}$. When $c\le1$ only $b=0$ can
+occur, so neither detection nor labels need any root coefficients.
+For the pairs, $\epsilon=0$ uses $U$ modulo $\C V$ and $V$ at cost
+$\pos{2b-1}$. If $\epsilon=1$, then $c\ge1$ and the full columns
+cost $2b\le c-1$. This proves all sufficiency assertions.
+\end{proof}
+
+\section{Sharpness constructions}
+\begin{lemma}\label{lift}
+For integers $L,M\ge0$ prescribe $d-1$ distinct Laurent polynomials
+$p_i$ with exponents in $[-L,M]$. Put $D=(d-1)L+dM+3$ and homogenize
+\[
+              f(z)=z^d-S^D\prod_{i=1}^{d-1}(z-p_i)+S .
+\]
+This gives an admissible form with $d-1$ roots
+$\beta_i=p_i+O(S^{-L-2})$ and a last root
+$\beta_d=S^D-\sum_{i<d}\beta_i$.
+\end{lemma}
+\begin{proof}
+All product coefficients after scaling are divisible by $S^3$,
+so Eisenstein at $S$ applies. At $z=p_i+uS^{-L-1}$ the scaled
+product has highest degree $D-L-1+\sum_{j\ne i}\de(p_i-p_j)\ge dM+2$
+with initial coefficient a nonzero multiple of $u$. This dominates
+both $z^d$ and $S$. After division by that power of $S$, the simple
+root $u=0$ lifts recursively in $S^{-1}$,
+giving the required error. The trace supplies the remaining root.
+\end{proof}
+For fixed $d,L,M$, agreement of the prescriptions through depth
+$\ell\le L$ gives agreement of the last roots through that depth
+by the trace. Unless otherwise stated take $M=0$. All specific
+examples below have integral polynomial coefficients before the
+fixed substitution $P$.
+
+At an integer level $\ell=2b+\epsilon$ the group of $p$ is
+$\{i:\Delta_{ip}\le-\ell\}$. For $\ell>0$ its members share
+the prefix of $p$ through depth $\ell-1$, and the coefficients
+at depth $\ell$ are allowed to differ. We call this level
+\emph{available} for $p$ if some admissible pair of denominator
+degree $t=mb+\epsilon$ attains $U_p=1-t$. By Section~3 this holds
+exactly when $M_b$ is nonsingular. Merely realizing the same nearest
+set with a larger residual degree does not imply availability.
+
+For a geometric half that is not attainable, take $d=4$, $L=2$,
+$x=S^{-1}$ and prescriptions $x^2,2x^2,x$. The first two roots
+form a half only at level $2b+\epsilon=2$, where their $M_1$ vanishes.
+At levels zero and one the three small roots stay together, and at
+higher levels than two all roots are isolated.
+
+\subsection*{Unrestricted case in each degree}
+Let $c=C_0\ge1$, $L=2c-1$ and $x=S^{-1}$. Use Lemma~\ref{lift}
+with $p_i=a_i x^c$, $a_i=i$ for $1\le i<d$.
+The small roots have mutual differences of degree $-c$ and all
+differences to the large root have degree $D$. These degrees are
+the same in every modification below. A nearest large root gives
+a score at least $1-t+(d-1)(t+mD)>mD+1$.
+
+The pair $(1,T)$ gives $mD+1$, so a minimizer must have a nearest
+small root. The large residual then has degree $t+mD$. Indeed the large
+root never ties for nearest at a minimum, by its strict score
+bound, so subtraction gives the assertion.
+For $t<mc$ the small residuals all have degree $\deg_T X\ge0$,
+strictly positive if $t=0$ by newness. Thus the least value here
+is $mD+1$, attained only at $t=1$ with $X$ constant, giving one
+family. For $t\ge mc$ the score is at least
+\[
+          1-t+(d-2)(t-mc)+t+mD=mD+1+(d-2)(t-mc).
+\]
+At $t=mc$ every small root attains equality as a singleton.
+To see this,
+take $X=1$ and $Y=[\beta_i^{-1}]_+(P)+T$. The $i$th residual
+has degree $1-mc$ and every other small residual has degree zero.
+Thus there are $d$ families. The same lower estimates apply if one
+$a_i$ vanishes or terms of order greater than $c$ in $x$ are added
+while preserving the differences. Each comparison starts afresh
+from the reference list.
+
+\paragraph{Value.}
+For $c\ge2$ add $x^{c-1}$ to every small prescription. The input
+is unchanged through $c-2$. Take the same reciprocal choice for
+one of the new small roots, now at $t=m(c-1)$. The residual there
+has degree $1-t$, and all other small residuals have degree
+$\max(1-t,t-mc)<0$ since $1-2t$ is not divisible by $m$.
+Thus the value is strictly below $mD+1$. For every $C_0\ge2$
+the full difference matrix alone therefore fails to determine the
+value on the unrestricted input class, even with $C=C_0$.
+
+\paragraph{Labels and count.}
+Replace $a_1$ by zero. Even through $c-1$ the data agree.
+At $t=mc$ the first residual has degree $\deg_T X\ge0$, ruling
+out this singleton. All other singletons survive. There are now
+$d-1$ families with the same minimum. This also proves the lower
+bound for the actual sets at $c=1$, for instance the original
+pair $(1,P+T)$ no longer minimizes.
+
+\paragraph{Actual pairs.}
+For $c\ge2$ add $x^{2c-1}$ to all prescriptions. The prefixes
+agree through $2c-2$. The pair $(1,P^c+T)$ minimizes in the original
+example. At the first root its residual degree increases from
+$1-mc$ to $m(1-c)$. All other residual degrees are unchanged.
+The same minimum $mD+1$ is still attained at $t=1$.
+This proves the sharpness in Theorem~\ref{depth}.
+
+\subsection*{With an attainable half}
+Let $d=2r\ge4$, $c=C_0\ge2$, $b=\lfloor c/2\rfloor$.
+Again $x=S^{-1}$. In the examples from Lemma~\ref{lift} take $L=c$
+and start with $r$ prescriptions
+\[
+                    p_i=Q+i x^c,\qquad 1\le i\le r,
+\]
+and call their indices $A$. Here $Q\in x\mathbb Z[x]$ has degree
+at most $c-1$, with zero allowed. The other $r-1$ prescriptions
+are distinct nonzero integer constants unless specified otherwise.
+With these constant outsiders, the nearest set at any available
+level $1\le 2b'+\epsilon\le c$ on $A$ is $A$, in particular at
+level $1$ with $b'=0$. At level zero it contains all $2r-1$ small
+roots. A different half is impossible because the large root is
+isolated, so two halves must intersect, and intersecting ultrametric
+balls are nested.
+
+\paragraph{Value with only a contact bound.}
+For $c\ge3$ put $Q=x^b$. Replace one of the outside constants
+by $x^b+x^j$, for $j=c-2$ or $j=c-1$. In this comparison the half
+is attainable at level $c$ since $M_b$ on $A$ is the reverse
+identity. Its inside differences have degree $-c$ and the new
+outside difference has degree $-j$. The prefixes agree through
+$c-3$ while Proposition~\ref{criterion} gives
+\[
+                         N_F(P)=r+m(D-j).
+\]
+Thus the value depth is sharp even if the true contact bound is known.
+
+\paragraph{Labels and counts with known differences.}
+Return to the constant outside prescriptions. For $\lambda=0,1$
+put
+\[
+ Q=
+ \begin{cases}
+   \lambda x,& b=1,\\
+   x^{b-1}+\lambda x^{2b-1},&b>1 .
+ \end{cases}
+\]
+The inputs agree through $2b-2$ and have the same $\Delta$.
+On $A$ only the last normality test through $b$ changes. The top left block
+of size $b-1$ of $M_b$ is the reverse identity and its last row
+and column are zero away from the corner $\lambda$. Thus the
+level $2b$, and also $2b+1$ when $c$ is odd, is available only
+for $\lambda=1$. This changes the count. It also changes the sets
+of pairs, since $t=mb$ occurs only then.
+
+\paragraph{Odd bound without the difference matrix, even with exact contact.}
+Let $c=2b+1$. We now use two groups of $r$ roots, so that contact
+$c$ persists even when the last level of one group is lost. Put
+$D=r+2c+3$, $E=r(D-c+1)-D>0$, $g=z(z-S^D)+S^{D-b}$ and
+\[
+ f_\lambda=g^r-S^{r(D-c)}-\lambda S^E z+S,\qquad \lambda=0,1.
+\]
+Both polynomials are Eisenstein at $S$. The two groups have expansions
+\begin{align*}
+ A_1:\quad & S^{-b}+uS^{-c}+O(S^{-c-1}),&&(-u)^r=1,\\
+ A_2:\quad & S^D-S^{-b}+wS^{-k}+O(S^{-k-1}),&&w^r=1,\qquad k=c-\lambda .
+\end{align*}
+Indeed, substituting the first two terms of $A_1$ and dividing by
+$S^{r(D-c)}$ gives initial polynomial $(-u)^r-1$ since $D>r$.
+In $A_2$, division by $S^{r(D-k)}$ gives $w^r-1$. The term $-1$
+comes from $-S^{r(D-c)}$ for $\lambda=0$ and from $-S^Ez$ for
+$\lambda=1$. All initial roots are simple. These lifts exhaust the
+$2r$ roots.
+
+The groups have cross degree $D$, internal degrees $-c,-k$ and
+prefixes independent of $\lambda$ through $c-2$. Each group is a
+nearest half at level zero, and $C=c$ in both inputs. The matrices
+$M_b$ on the groups are respectively the reverse identity and its
+negative. All earlier winning levels agree. At level $c$ the
+$A_2$ family is present only for $\lambda=0$, while $A_1$ still wins
+for both. In particular a family disappears even though the set
+of winning denominator degrees is unchanged.
+
+\paragraph{Odd bound and actual pairs with known differences.}
+Return to Lemma~\ref{lift} with $L=c=2b+1$, $M=0$, the group $A$
+and constant outsiders. Use
+$Q=x^b+\lambda x^{2b}$ with $\lambda=0,1$.
+The prefixes agree through $c-2$ and all normality tests up to $b$
+coincide. The primitive new pair
+\[
+                 (X,Y)=(T,TP^b+1),\qquad t=mb+1,
+\]
+has degree of residual $-mb$ on $A$ for $\lambda=0$.
+For $\lambda=1$ the extra term has degree $1-mb$ and dominates there.
+The remaining residual degrees stay fixed. Thus this pair attains
+the common minimum for $\lambda=0$ only. This proves all the
+positive-depth assertions of the second table.
+
+\subsection*{Detecting the promise}
+Let $c=C_0\ge2$ and $b=\lfloor c/2\rfloor$. For the known-matrix
+lower bound take the prescriptions of the
+corner-entry example in the paragraph on labels and counts.
+Replace one constant outsider by $Q+x^{c-1}$. The full matrix
+$\Delta$ is unchanged between $\lambda=0,1$, and all prefixes
+agree through $2b-2$. At levels $1,\dots,c-1$ the group containing
+$A$ has size $r+1$. At level zero it has size $2r-1$.
+The other groups at positive levels outside it are singletons.
+The sole possible half is $A$ at level $c$, available exactly
+for $\lambda=1$. This proves sharpness also without the matrix
+when $c$ is even.
+
+For odd $c=2b+1\ge3$ without the matrix, keep the exact contact
+$C=c$ in both examples. In Lemma~\ref{lift} take $L=c$, $M=0$ and
+use the following $r+1$ small prescriptions, completed by $r-2$
+distinct nonzero integer constants.
+\[
+ p_i=x^b+i x^c\quad(1\le i\le r),\qquad
+ p_{r+1}=x^b+(r+1)x^j,\qquad j=c-1\ \text{or}\ c.
+\]
+The first $r$ roots realize contact $c$ in either input.
+All indexed prefixes, including the last root by the trace,
+agree through $c-2$. At level zero the small group has size
+$2r-1$. At levels $1,\ldots,c-1$ the displayed group has size
+$r+1$ and every other group is a singleton. At level $c$ it
+splits into $r$ and $1$ if $j=c-1$, but remains of size $r+1$
+if $j=c$. In the first case $M_b$ for the first $r$ roots is
+the reverse identity, so the half is attainable. In the second
+case no half occurs, since all groups are singletons above $c$.
+This proves the lower bound $c-1$ for every $r\ge2$.
+
+In particular, for $d=4$ and $c=3$ the two lists are
+$(x+x^3,x+2x^3,x+3x^2)$ and $(x+x^3,x+2x^3,x+3x^3)$.
+Exact maximum contact requires a pair to agree through $c-1$,
+but allows three roots to agree that far. They can have three
+distinct coefficients at $x^c$ and hence separate only at level
+$c+1$.
+
+\subsection*{Depth zero versus no coefficients}
+In Lemma~\ref{lift} put $L=0$, $M=1$ or $2$, and take all $d-1$
+prescriptions equal to distinct positive integer multiples of $S$.
+Then $C=0$, and the small roots win individually at $t=0$ with
+value $1+m((d-2)+D)$. This varies with $D$. With distinct constant
+prescriptions instead, all small roots occur together at $t=0$
+with score $d-1+mD$, tied with the individual scores at $t=1$.
+These comparisons follow from the two scores at $b=0$, the large
+root having strictly larger scores.
+
+For $d=2r$ take $r$ distinct constant prescriptions and $r-1$
+distinct positive integer multiples of $S$. The constant group
+alone wins at $t=0$, with value $r+m(r-1+D)$, by the half criterion.
+It is the only possible half. Varying $D$ changes the value,
+and permuting the labels can change the winning labels in the joint
+output while preserving the family count. These give the two
+depth-zero lower bounds under the promise without a supplied matrix.
+The all-linear example admits no half, proving the detection
+claim at depth zero as well. For the exact-contact decision at
+$C=1$ use $L=1$, $M=0$. The list $i x$ for $1\le i<d$ has no
+half. Keeping the first $r$ of these prescriptions and replacing
+the other $r-1$ by distinct nonzero constants gives a half at
+level one. Both lists have contact one.
+
+Finally the change $F(X,Y)\mapsto F(X-S^NY,Y)$ preserves every
+difference and transports minimizers by $(X,Y)\mapsto(X+P^NY,Y)$.
+For any fixed original minimizer, the value at that same ordered
+pair for the changed form tends to infinity in degree with $N$,
+since $Y\ne0$. Thus no matrix alone suffices for the pair output.
+
+\paragraph{Relation to earlier work.}
+The general upper bounds and column arguments come from the
+working note \emph{Three sharp Laurent precision bounds for
+primitive minima} (M07). The cross-pair argument, the shorter
+half-size tests and parity examples, and the lifting lemma
+originate in working notes M11, M12 (Section~5) and M16,
+respectively. We give the proofs here, together with the
+two-group construction and separate sharpness examples for
+detecting an attainable half.
+
+\section*{AI-use disclosure}
+This manuscript was primarily generated with the assistance of AI. Independent human verification is not claimed.
+
+\begin{thebibliography}{BC}
+\small\raggedright
+\bibitem[BC]{BC}
+L.~B\'en\'eteau, J.~Chalopin, V.~Chepoi and Y.~Vax\`es,
+\href{https://doi.org/10.1016/j.dam.2024.07.023}{\emph{ABC(T)-graphs: an axiomatic characterization of the median
+procedure in graphs with connected and $G^2$-connected medians}},
+Discrete Appl. Math. \textbf{359} (2024), 55--74.
+For the section numbering see
+\href{https://arxiv.org/abs/2206.03587}{arXiv:2206.03587}.
+\bibitem[FJ]{FJ}
+C.~Fuchs and B.~Jadrijevi\'c,
+\href{https://doi.org/10.1017/S0305004107000217}{\emph{On a parametric family of Thue inequalities over function fields}},
+Math. Proc. Cambridge Philos. Soc. \textbf{143} (2007), 9--23.
+\bibitem[H]{Han}
+G.-N.~Han,
+\href{https://doi.org/10.1016/j.aim.2016.08.013}{\emph{Hankel continued fraction and its applications}},
+Adv. Math. \textbf{303} (2016), 295--321.
+\end{thebibliography}
+\end{document}
